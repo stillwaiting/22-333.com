@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join Link</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --fg: #0b0b0c;
+      --accent: #1a73e8;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(980px, 92vw);
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: clamp(20px, 4vw, 48px);
+      display: grid;
+      gap: clamp(16px, 3vw, 32px);
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 48px);
+      letter-spacing: 0.5px;
+      font-weight: 800;
+    }
+    .big-input {
+      font-size: clamp(22px, 4.5vw, 36px);
+      padding: clamp(14px, 2.5vw, 22px) clamp(16px, 3vw, 28px);
+      border-radius: 18px;
+      border: 2px solid #08132c;
+      outline: none;
+      text-align: center;
+    }
+    .big-input:focus { border-color: var(--accent); }
+    .big-btn {
+      font-size: clamp(22px, 4.5vw, 36px);
+      padding: clamp(14px, 2.5vw, 22px) clamp(18px, 4vw, 34px);
+      border-radius: 18px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .big-btn:active { transform: scale(0.99); }
+
+    /* Result state */
+    .link-box {
+      word-break: break-all; /* ensure the full link is always visible */
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(20px, 3.6vw, 30px); /* medium-large */
+      background: #f2f5ff;
+      border: 2px dashed #b9c8ff;
+      border-radius: 16px;
+      padding: clamp(12px, 2.2vw, 20px);
+    }
+    .link-box a {
+      color: #020d1f;
+      text-decoration: none;
+    }
+    .link-box a:focus, .link-box a:hover { text-decoration: underline; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="formView" aria-live="polite">
+      <h1>Phone number</h1>
+      <input id="phone" class="big-input" type="text" inputmode="numeric" autocomplete="tel" />
+      <button id="go" class="big-btn">Generate Link</button>
+    </div>
+
+    <div class="card hidden" id="resultView" aria-live="polite">
+      <h1>Click below</h1>
+      <div class="link-box">
+        <a id="joinLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <button id="joinBtn" class="big-btn">Join meeting</button>
+    </div>
+  </div>
+
+  <script>
+    const phone = document.getElementById('phone');
+    const go = document.getElementById('go');
+    const formView = document.getElementById('formView');
+    const resultView = document.getElementById('resultView');
+    const joinLink = document.getElementById('joinLink');
+    const joinBtn = document.getElementById('joinBtn');
+
+    function digitsOnly(value) {
+      return (value || '').replace(/\D+/g, '');
+    }
+    function buildUrl(digits) {
+      const base = 'https://p2p.mirotalk.com/join/';
+      return base + digits;
+    }
+    function openInNewTab(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function generate() {
+      const digits = digitsOnly(phone.value);
+      const url = buildUrl(digits);
+      joinLink.href = url;
+      joinLink.textContent = url; // show the full link, exactly as-is
+      formView.classList.add('hidden');
+      resultView.classList.remove('hidden');
+      // ensure the link is immediately visible and centered
+      resultView.scrollIntoView({ behavior: 'instant', block: 'center' });
+    }
+
+    go.addEventListener('click', generate);
+    phone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') generate();
+    });
+
+    joinBtn.addEventListener('click', () => {
+      if (joinLink.href) openInNewTab(joinLink.href);
+    });
+  </script>
+</body>
+</html>
