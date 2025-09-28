@@ -1,0 +1,21 @@
+create a page that is very easy to use (old people, people with special needs)
+
+1. person is asked to enter their phone number
+2. on submit (Generate Link) button, the form disappears and a big link appears  (https://p2p.mirotalk.com/join/entered-phone-number-digits-only) The whole link need to be visible as it is: https://....  . The user will make a photo of this page before joining the call and send to the other party, all characters of the link must be visible
+
+No help hints, nothing. The user doesn't know English, that would only confuse them
+
+On the page only
+
+<header>Phone number</header>
+<gereate button>
+
+after click
+
+<header>Click below</header>
+<link-medium-size-fonts>opens in new tab</link>
+<button>Join meeting</button> (same behaviour as link)
+
+The user is allowed any characters to the input, however only digits will be included to the URL
+
+Use decent layout: big inputs, big link, everything is on center, easy to find/view, reasonable margins/paddings etc
